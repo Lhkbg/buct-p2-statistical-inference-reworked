@@ -1,0 +1,58 @@
+{
+  "correction": "holm",
+  "bootstrap": 500,
+  "seed": 20261213,
+  "alpha": 0.05,
+  "missing_tokens": ["", "NA", "ND", "<LOD"],
+  "diagnostic_plots": false,
+  "analyses": [
+    {
+      "id": "primary_synthetic_example",
+      "role": "primary",
+      "estimand": "Difference in mean synthetic response between the listed treatment and control records; an observed contrast, not a substantive research conclusion",
+      "outcome": "response",
+      "group": "arm",
+      "unit": "participant_id",
+      "unit_label": "synthetic response units",
+      "design": "independent",
+      "method": "welch_t",
+      "group_order": ["control", "treatment"],
+      "null_hypothesis": "The population mean synthetic response is identical for control and treatment.",
+      "alternative_hypothesis": "The population mean synthetic response differs between control and treatment.",
+      "alternative": "two-sided",
+      "family": "synthetic_endpoints",
+      "claim_context": {
+        "allocation": "observational",
+        "analysis_intent": "exploratory",
+        "adequately_powered": false
+      },
+      "fallback": {
+        "method": "mann_whitney",
+        "estimand": "Rank-biserial contrast in synthetic response between the listed treatment and control records, quantifying the probability-based ordinal shift",
+        "null_hypothesis": "The synthetic response distributions give equal two-group Mann-Whitney rank probabilities.",
+        "alternative_hypothesis": "The synthetic response distributions give unequal two-group Mann-Whitney rank probabilities."
+      }
+    },
+    {
+      "id": "secondary_synthetic_example",
+      "role": "primary",
+      "estimand": "Difference in mean synthetic secondary score between the listed treatment and control records",
+      "outcome": "secondary",
+      "group": "arm",
+      "unit": "participant_id",
+      "unit_label": "synthetic secondary units",
+      "design": "independent",
+      "method": "welch_t",
+      "group_order": ["control", "treatment"],
+      "null_hypothesis": "The population mean synthetic secondary score is identical for control and treatment.",
+      "alternative_hypothesis": "The population mean synthetic secondary score differs between control and treatment.",
+      "alternative": "two-sided",
+      "family": "synthetic_endpoints",
+      "claim_context": {
+        "allocation": "observational",
+        "analysis_intent": "exploratory",
+        "adequately_powered": false
+      }
+    }
+  ]
+}
